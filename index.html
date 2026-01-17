@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDDLE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="notification-area"></div>
+  
+  <div class="lang-dropdown">
+    <button id="lang-main-btn" class="lang-dropbtn">🇧🇷</button>
+    <div id="lang-list" class="lang-content">
+        </div>
+  </div>
+
+  <div class="wrapper">
+    <h1 class="game-header">IDDLE</h1>
+
+    <div class="title-box"></div>
+    <div class="letters">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+
+  <button id="help-btn" class="help-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+  </button>
+
+  <div id="help-modal" class="modal">
+    <div class="modal-content">
+        <h2 id="t-howtoplay">Como Jogar</h2>
+        <p style="text-align: left;" id="t-guess-desc">Adivinhe o <strong>WCA ID</strong> do cubista misterioso de hoje!</p>
+        <p style="text-align: left;" id="t-id-expl">Um WCA ID é formado pelo ano, 4 letras do sobrenome e um número (Ex: <strong>2022MUNA04</strong>).</p>
+        <hr style="border: 1px solid var(--tile-border); margin: 15px 0;">
+        
+        <p><strong id="t-examples">Exemplos:</strong></p>
+        
+        <div class="example-row">
+            <div class="example-tile correct">2</div>
+            <div class="example-tile">0</div>
+            <div class="example-tile">2</div>
+            <div class="example-tile">2</div>
+        </div>
+        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-correct">Posição correta.</p>
+
+        <div class="example-row">
+            <div class="example-tile">M</div>
+            <div class="example-tile">U</div>
+            <div class="example-tile">N</div>
+            <div class="example-tile present">A</div>
+        </div>
+        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-present">Letra existe, mas posição errada.</p>
+
+        <div class="example-row">
+            <div class="example-tile">0</div>
+            <div class="example-tile absent">1</div>
+        </div>
+        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-absent">Não faz parte do ID.</p>
+        
+        <button id="close-help-btn" class="modal-ok-btn">OK</button>
+    </div>
+  </div>
+
+  <div id="success-modal" class="modal">
+    <div class="modal-content">
+        <h2 style="color: var(--success-color);" id="t-win">VITÓRIA!</h2>
+        <p id="success-message" style="font-size: 18px; margin: 20px 0;"></p>
+        
+        <div class="timer-box">
+            <span id="t-next">Próximo em:</span> <span id="countdown">--:--:--</span>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button id="share-btn" class="modal-ok-btn share-btn-style">COMPARTILHAR</button>
+            <button id="close-success-btn" class="modal-ok-btn">OK</button>
+        </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Poppins:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap');
+
+:root {
+    /* Paleta de Cores do Tema Escuro */
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --tile-bg: rgba(255, 255, 255, 0.05);
+    --tile-border: rgba(255, 255, 255, 0.2);
+    --text: #ffffff;
+    --hint-bg: rgba(255, 255, 255, 0.1);
+    --hint-text: #aaddff;
+    --active-border: #888;
+    
+    /* Cores para notificações */
+    --success-color: #4caf50;
+    --error-color: #f44336;
+    --info-color: #2196f3;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    padding-bottom: 60px; 
+    box-sizing: border-box;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Estilo do Título IDDLE */
+.game-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 48px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 4px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    color: var(--text);
+}
+
+.title-box {
+    padding: 15px 25px;
+    background: var(--hint-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--tile-border);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--hint-text);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    min-width: 200px;
+    min-height: 24px;
+}
+
+.letters {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+}
+
+.letters div {
+    width: 45px;
+    height: 45px;
+    background-color: var(--tile-bg);
+    border: 2px solid var(--tile-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    user-select: none;
+    color: var(--text);
+    transition: transform 0.1s, border-color 0.2s;
+}
+
+.letters div:not(:empty) {
+    border-color: var(--active-border);
+    animation: pop 0.1s ease-in-out;
+}
+
+@keyframes pop { 
+    50% { transform: scale(1.1); } 
+}
+
+/* --- ÁREA DE NOTIFICAÇÃO --- */
+#notification-area {
+    position: fixed;
+    top: 50px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 3000;
+    pointer-events: none;
+}
+
+.notification-toast {
+    pointer-events: auto;
+    background: rgba(30, 30, 40, 0.95);
+    border-left: 5px solid var(--error-color); 
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    min-width: 200px;
+    max-width: 80%;
+    animation: dropIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.notification-toast.info { border-left-color: var(--info-color); }
+.notification-toast.success { border-left-color: var(--success-color); }
+
+@keyframes dropIn {
+    from { transform: translateY(-50px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* --- BOTÃO DE AJUDA --- */
+.help-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: var(--hint-bg);
+    border: 2px solid var(--hint-text);
+    color: var(--hint-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.help-btn:hover {
+    transform: translateX(-50%) scale(1.1);
+    background-color: var(--hint-text);
+    color: #0f0c29;
+}
+
+/* --- DROPDOWN DE LINGUAGEM --- */
+.lang-dropdown {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-block;
+    z-index: 1500; /* Acima do jogo */
+}
+
+/* Botão Principal do Dropdown */
+.lang-dropbtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--tile-border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 32px; /* Tamanho aumentado */
+    line-height: 1;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.lang-dropbtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Conteúdo da Lista (escondido) */
+.lang-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: rgba(30, 30, 40, 0.95);
+    min-width: 60px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    border: 1px solid var(--tile-border);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* Itens da lista */
+.lang-item {
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    font-size: 28px; /* Tamanho das bandeiras na lista */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.lang-item:last-child {
+    border-bottom: none;
+}
+
+.lang-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Mostrar no Hover */
+.lang-dropdown:hover .lang-content {
+    display: flex;
+    animation: fadeIn 0.2s;
+}
+
+/* --- ESTILO GERAL DOS MODAIS (Ajuda e Sucesso) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1e1b3a, #2a2550);
+    border: 1px solid var(--tile-border);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+}
+
+.modal h2 {
+    margin-top: 0;
+    color: var(--hint-text);
+}
+
+.modal-ok-btn {
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.modal-ok-btn:hover {
+    background-color: #43a047;
+    transform: scale(1.05);
+}
+
+.modal-ok-btn:active {
+    transform: scale(0.95);
+}
+
+/* Botão de Compartilhar Específico */
+.share-btn-style {
+    background-color: var(--info-color);
+    margin-right: 10px;
+}
+.share-btn-style:hover {
+    background-color: #1976d2;
+}
+
+/* --- ESTILO DO CRONÔMETRO --- */
+.timer-box {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--tile-border);
+    font-size: 14px;
+    color: var(--hint-text);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    width: fit-content;
+    margin: 15px auto;
+}
+
+.timer-box span {
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+
+.example-row {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+    justify-content: center;
+}
+
+.example-tile {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--tile-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 4px;
+}
+
+.correct { background-color: green;}
+.present { background-color: gold;}
+.absent { background-color: gray;}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 600px) {
+    .letters div { width: 30px; height: 30px; font-size: 16px; border-width: 1px; }
+    .letters { gap: 4px; padding: 0 10px; }
+    .title-box { width: 90%; font-size: 14px; }
+    .game-header { font-size: 32px; }
+    #notification-area { top: 20px; }
+    
+    .lang-dropbtn { font-size: 26px; padding: 6px 10px; }
+    .lang-dropdown { top: 15px; right: 15px; }
+}
