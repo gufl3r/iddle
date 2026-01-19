@@ -101,7 +101,7 @@ let finished = false;
 let attempts = {};
 let todayDate = "";
 
-// A inicialização agora acontece dentro da função assíncrona principal
+
 (async () => {
     try {
         const transResponse = await fetch("translation.json");
@@ -175,6 +175,15 @@ let todayDate = "";
     } else {
         attempts[todayDate] = [];
     }
+    document.getElementById("virtual-keyboard")
+    .addEventListener("click", function (e) {
+    var key = e.target.dataset.key;
+    if (!key) return;
+
+    var ev = new KeyboardEvent("keydown", { key: key, bubbles: true });
+
+    document.dispatchEvent(ev);
+    });
 })();
 
 
@@ -196,12 +205,6 @@ window.onclick = function(event) {
 
 shareBtn.onclick = () => {
     const t = TRANSLATIONS[LANGUAGE];
-    
-    const startDate = new Date("2026-01-01T00:00:00");
-    const parts = todayDate.split("/");
-    const currentDate = new Date(`${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
-    const diffTime = Math.abs(currentDate - startDate);
-    const dayDiff = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; 
 
     const attemptsUsed = Math.ceil(editingLetterIndex / 10);
 
@@ -215,7 +218,7 @@ shareBtn.onclick = () => {
         const bgColor = letterDivs[i].style.backgroundColor;
         if (bgColor === "green") {
             emojiGrid += "🟩";
-        } else if (bgColor === "gold") {
+        } else if (bgColor === "goldenrod") {
             emojiGrid += "🟨";
         } else {
             emojiGrid += "⬛";
@@ -268,46 +271,64 @@ function rawToObject(raw) {
     return obj;
 }
 
-function restoreState(events) {
-    for (let i = 0; i < events.length; i++) {
+async function restoreState(keys) {
+    for (let i = 0; i < keys.length; i++) {
+        await new Promise(r => setTimeout(r, 0));
         const e = new KeyboardEvent("keydown", {
-            key: events[i].key,
+            key: keys[i],
             bubbles: true
         });
+        e.origin = "save";
         document.dispatchEvent(e);
     }
 }
-function saveKeyEvent(event) {
+function addKeyEvent(event) {
     attempts[todayDate].push(event);
     localStorage.setItem("attempts", JSON.stringify(attempts));
 }
-function deleteLastEvent(event) {
+function removeLastKeyEvent() {
     attempts[todayDate].pop();
     localStorage.setItem("attempts", JSON.stringify(attempts));
 }
 
-function applyResult(line_elements) {
+String.prototype.replaceAt = function(index, replacement) {
+    return this.substring(0, index) + replacement + this.substring(index + replacement.length);
+}
+
+async function applyResult(lineElements) {
     let greenAmount = 0;
+    let newLineElementsColors = [];
     let todayIdCopy = todayCuber.ID;
 
-    for (let i = 0; i < line_elements.length; i++) {
-        const el = line_elements[i].element;
-        const letter = line_elements[i].letter;
-
-        el.style.backgroundColor = "gray";
-
-        if (todayIdCopy.includes(letter)) {
-            el.style.backgroundColor = "gold";
-            todayIdCopy = todayIdCopy.replace(letter, "");
-        }
-
+    for (let i = 0; i < lineElements.length; i++) {
+        const letter = lineElements[i].letter;
         if (letter === todayCuber.ID[i]) {
-            el.style.backgroundColor = "green";
             greenAmount++;
+            newLineElementsColors[i] = "green";
+            todayIdCopy = todayIdCopy.replaceAt(i, "-");
+        } else {
+            newLineElementsColors[i] = lineElements[i];
         }
     }
 
-    if (greenAmount === line_elements.length) {
+    for (let i = 0; i < newLineElementsColors.length; i++) {
+        const letter = newLineElementsColors[i].letter;
+        if (letter) {
+            if (todayIdCopy.includes(letter)) {
+                newLineElementsColors[i] = "goldenrod";
+                todayIdCopy = todayIdCopy.replace(letter, "-");
+            } else {
+                newLineElementsColors[i] = "gray";
+            }
+        }
+    }
+
+    for (let i = 0; i < lineElements.length; i++) {
+        await new Promise(r => setTimeout(r, 200));
+        lineElements[i].element.style.backgroundColor = newLineElementsColors[i];
+    }
+
+    if (greenAmount === lineElements.length) {
         const t = TRANSLATIONS[LANGUAGE];
         const finishMsg = todayCuber[LANGUAGE + "ONFINISH"] || todayCuber["ENUSONFINISH"] || "GG!"; 
         
@@ -323,17 +344,19 @@ function applyResult(line_elements) {
     }
 
     if (editingLetterIndex === 50) {
-        const title = document.querySelector(".title-box");
-        const titleClone = title.cloneNode(true);
-        title.after(titleClone);
-        titleClone.innerHTML = getClueText("CLUE2");
+        const clues = document.querySelectorAll(".title-box");
+        if (clues.length === 1) {
+            const title = clues[0];
+            const titleClone = title.cloneNode(true);
+            title.after(titleClone);
+            titleClone.innerHTML = getClueText("CLUE2");
+        }
     }
 }
 
 
 document.addEventListener("keydown", (event) => {
     if(helpModal.style.display === "flex" || successModal.style.display === "flex") return;
-    const eventMin = {key: event.key}
 
     if (finished) return;
     
@@ -341,7 +364,7 @@ document.addEventListener("keydown", (event) => {
     const starting_next_line = editingLetterIndex % 10 === 0
 
     if (key === "Backspace" && !forceAllow) {
-        deleteLastEvent()
+        removeLastKeyEvent()
         editingLetterIndex--;
         let lettersContainer = document.querySelector(".letters");
         let currentLetterElement = lettersContainer.querySelector("div");
@@ -353,7 +376,7 @@ document.addEventListener("keydown", (event) => {
     }
 
     if (key.length === 1 && key.match(/[a-z0-9]/i) && (!starting_next_line || forceAllow)) {
-        if (event.isTrusted) saveKeyEvent(eventMin);
+        if (event.origin !== "save") addKeyEvent(event.key);
         let lettersContainer = document.querySelector(".letters");
         let currentLetterElement = lettersContainer.querySelector("div");
         for (let i = 0; i < editingLetterIndex; i++) {
@@ -366,7 +389,7 @@ document.addEventListener("keydown", (event) => {
     
     if (key === "Enter" && starting_next_line && !forceAllow) {
 
-        const isReplay = !event.isTrusted;
+        const isSave = event.origin === "save";
         let line_elements = [];
         let lettersContainer = document.querySelector(".letters");
         let currentLetterElement = lettersContainer.querySelector("div");
@@ -380,31 +403,34 @@ document.addEventListener("keydown", (event) => {
             currentLetterElement = currentLetterElement.nextElementSibling;
         }
 
-        const attemptId = line_elements.map(e => e.letter).join("");
+        const currentCuberId = line_elements.map(e => e.letter).join("");
         
-        if (isReplay) {
+        if (isSave) {
             applyResult(line_elements);
             forceAllow = true;
             return;
         }
 
-        fetch("https://corsproxy.io/?url=https://www.worldcubeassociation.org/persons/" + attemptId)
-        .then(response => {
+        fetch("https://api.codetabs.com/v1/proxy?quest=https://www.worldcubeassociation.org/persons/" + currentCuberId)
+        .then(r => r.text())
+        .then(html => {
             const t = TRANSLATIONS[LANGUAGE];
 
-            if (response.status === 404) {
+            const titleMatch = html.match(/<title>(.*?)<\/title>/i);
+            const title = titleMatch ? titleMatch[1].trim() : "";
+
+            if (title === "World Cube Association") {
                 showNotification(t.error_wca, "error");
                 return;
             }
 
-            if (!response.ok) {
-                showNotification(t.error_unexpected + response.status, "error");
-                return;
-            }
-
-            saveKeyEvent(eventMin);
+            addKeyEvent(event.key);
             applyResult(line_elements);
             forceAllow = true;
+        })
+        .catch(() => {
+            const t = TRANSLATIONS[LANGUAGE];
+            showNotification(t.error_unexpected, "error");
         });
     }
 })

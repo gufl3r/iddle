@@ -12,14 +12,14 @@
   
   <div class="lang-dropdown">
     <button id="lang-main-btn" class="lang-dropbtn">🇧🇷</button>
-    <div id="lang-list" class="lang-content">
-        </div>
+    <div id="lang-list" class="lang-content"></div>
   </div>
 
   <div class="wrapper">
     <h1 class="game-header">IDDLE</h1>
 
     <div class="title-box"></div>
+
     <div class="letters">
       <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
       <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
@@ -29,67 +29,115 @@
       <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
       <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
     </div>
+
+    <div id="virtual-keyboard">
+  <!-- números -->
+  <div class="vk-row">
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+    <button data-key="4">4</button><button data-key="5">5</button>
+    <button data-key="6">6</button><button data-key="7">7</button>
+    <button data-key="8">8</button><button data-key="9">9</button><button data-key="0">0</button>
   </div>
+
+  <!-- QWERTY -->
+  <div class="vk-row">
+    <button data-key="Q">Q</button><button data-key="W">W</button><button data-key="E">E</button>
+    <button data-key="R">R</button><button data-key="T">T</button>
+    <button data-key="Y">Y</button><button data-key="U">U</button>
+    <button data-key="I">I</button><button data-key="O">O</button><button data-key="P">P</button>
+  </div>
+
+  <div class="vk-row">
+    <button data-key="A">A</button><button data-key="S">S</button><button data-key="D">D</button>
+    <button data-key="F">F</button><button data-key="G">G</button>
+    <button data-key="H">H</button><button data-key="J">J</button>
+    <button data-key="K">K</button><button data-key="L">L</button>
+  </div>
+
+  <div class="vk-row">
+    <button data-key="Z">Z</button><button data-key="X">X</button><button data-key="C">C</button>
+    <button data-key="V">V</button><button data-key="B">B</button>
+    <button data-key="N">N</button><button data-key="M">M</button>
+  </div>
+
+  <div class="vk-row">
+    <button class="key-wide" data-key="Enter">Enter</button>
+    <button class="key-wide" data-key="Backspace">⌫</button>
+  </div>
+</div>
+
+<a
+  href="https://github.com/gufl3r"
+  target="_blank"
+  class="footer-credit"
+>
+  desenvolvido por gufl3r
+</a>
 
   <button id="help-btn" class="help-btn">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
     </svg>
   </button>
 
-  <div id="help-modal" class="modal">
-    <div class="modal-content">
-        <h2 id="t-howtoplay">Como Jogar</h2>
-        <p style="text-align: left;" id="t-guess-desc">Adivinhe o <strong>WCA ID</strong> do cubista misterioso de hoje!</p>
-        <p style="text-align: left;" id="t-id-expl">Um WCA ID é formado pelo ano, 4 letras do sobrenome e um número (Ex: <strong>2022MUNA04</strong>).</p>
-        <hr style="border: 1px solid var(--tile-border); margin: 15px 0;">
-        
-        <p><strong id="t-examples">Exemplos:</strong></p>
-        
-        <div class="example-row">
-            <div class="example-tile correct">2</div>
-            <div class="example-tile">0</div>
-            <div class="example-tile">2</div>
-            <div class="example-tile">2</div>
-        </div>
-        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-correct">Posição correta.</p>
+  <button class="insta-btn" onclick="window.open('http://instagram.com/guritv_oficial', '_blank')">
+    <img
+      src="https://img.icons8.com/?size=30&id=85154&format=png&color=AADDFF"
+      alt="Instagram"
+    >
+  </button>
 
-        <div class="example-row">
-            <div class="example-tile">M</div>
-            <div class="example-tile">U</div>
-            <div class="example-tile">N</div>
-            <div class="example-tile present">A</div>
-        </div>
-        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-present">Letra existe, mas posição errada.</p>
+<div id="help-modal" class="modal">
+  <div class="modal-content">
+    <h2 id="t-howtoplay">Como Jogar</h2>
 
-        <div class="example-row">
-            <div class="example-tile">0</div>
-            <div class="example-tile absent">1</div>
-        </div>
-        <p style="font-size: 13px; margin-top: -5px;" id="t-pos-absent">Não faz parte do ID.</p>
-        
-        <button id="close-help-btn" class="modal-ok-btn">OK</button>
+    <p style="text-align: left;" id="t-guess-desc"></p>
+    <p style="text-align: left;" id="t-id-expl"></p>
+
+    <hr style="border: 1px solid var(--tile-border); margin: 15px 0;">
+
+    <p><strong id="t-examples"></strong></p>
+
+    <div class="example-row">
+      <div class="example-tile correct">2</div>
+      <div class="example-tile">0</div>
+      <div class="example-tile">2</div>
+      <div class="example-tile">2</div>
     </div>
+    <p style="font-size: 13px; margin-top: -5px;" id="t-pos-correct"></p>
+
+    <div class="example-row">
+      <div class="example-tile">M</div>
+      <div class="example-tile">U</div>
+      <div class="example-tile">N</div>
+      <div class="example-tile present">A</div>
+    </div>
+    <p style="font-size: 13px; margin-top: -5px;" id="t-pos-present"></p>
+
+    <div class="example-row">
+      <div class="example-tile">0</div>
+      <div class="example-tile absent">1</div>
+    </div>
+    <p style="font-size: 13px; margin-top: -5px;" id="t-pos-absent"></p>
+
+    <button id="close-help-btn" class="modal-ok-btn">OK</button>
   </div>
+</div>
 
   <div id="success-modal" class="modal">
     <div class="modal-content">
-        <h2 style="color: var(--success-color);" id="t-win">VITÓRIA!</h2>
-        <p id="success-message" style="font-size: 18px; margin: 20px 0;"></p>
-        
-        <div class="timer-box">
-            <span id="t-next">Próximo em:</span> <span id="countdown">--:--:--</span>
-        </div>
-
-        <div style="margin-top: 20px;">
-            <button id="share-btn" class="modal-ok-btn share-btn-style">COMPARTILHAR</button>
-            <button id="close-success-btn" class="modal-ok-btn">OK</button>
-        </div>
+      <h2 id="t-win"></h2>
+      <p id="success-message"></p>
+      <div class="timer-box">
+        <span id="t-next"></span>
+        <span id="countdown"></span>
+      </div>
+      <button id="share-btn" class="modal-ok-btn share-btn-style"></button>
+      <button id="close-success-btn" class="modal-ok-btn">OK</button>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

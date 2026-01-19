@@ -145,9 +145,11 @@ body {
 /* --- BOTÃO DE AJUDA --- */
 .help-btn {
     position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 2dvh;
+    left: 20px;
+    bottom: auto;
+    transform: none;
+
     width: 50px;
     height: 50px;
     background-color: var(--hint-bg);
@@ -166,9 +168,56 @@ body {
 }
 
 .help-btn:hover {
-    transform: translateX(-50%) scale(1.1);
+    transform: scale(1.1);
     background-color: var(--hint-text);
     color: #0f0c29;
+}
+
+/* --- BOTÃO INSTAGRAM --- */
+.insta-btn {
+    position: fixed;
+    top: 92dvh;
+    left: 20px;
+    bottom: auto;
+    transform: none;
+
+    width: 50px;
+    height: 50px;
+    background-color: var(--hint-bg);
+    border: 2px solid var(--hint-text);
+    color: var(--hint-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.insta-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--hint-text);
+    color: #0f0c29;
+}
+
+.insta-btn img {
+    width: 26px;
+    height: 26px;
+    transition: filter 0.2s ease;
+}
+
+/* estado normal */
+.insta-btn img {
+    filter: none;
+}
+
+/* hover */
+.insta-btn:hover img {
+    filter: invert(1);
 }
 
 /* --- DROPDOWN DE LINGUAGEM --- */
@@ -356,7 +405,7 @@ body {
 }
 
 .correct { background-color: green;}
-.present { background-color: gold;}
+.present { background-color: goldenrod;}
 .absent { background-color: gray;}
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -371,4 +420,83 @@ body {
     
     .lang-dropbtn { font-size: 26px; padding: 6px 10px; }
     .lang-dropdown { top: 15px; right: 15px; }
+}
+
+/* --- TECLADO VIRTUAL --- */
+#virtual-keyboard {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    user-select: none;
+}
+
+#virtual-keyboard .vk-row {
+    display: flex;
+    gap: 6px;
+}
+
+#virtual-keyboard button {
+    min-width: 38px;
+    height: 44px;
+    padding: 0 10px;
+    background: var(--tile-bg);
+    border: 2px solid var(--tile-border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: transform 0.05s, background-color 0.15s, border-color 0.15s;
+}
+
+#virtual-keyboard button:hover {
+    background-color: rgba(255,255,255,0.12);
+}
+
+#virtual-keyboard button:active {
+    transform: scale(0.92);
+    border-color: var(--hint-text);
+}
+
+#virtual-keyboard .key-wide {
+    min-width: 90px;
+}
+
+@media (max-width: 600px) {
+    #virtual-keyboard button {
+        min-width: 30px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    #virtual-keyboard .key-wide {
+        min-width: 70px;
+    }
+}
+
+/* --- CRÉDITO NO RODAPÉ --- */
+.footer-credit {
+    position: fixed;
+    bottom: 8px;
+    right: 12px;
+
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+
+    transition: color 0.15s ease, opacity 0.15s ease;
+    z-index: 500;
+}
+
+.footer-credit:hover {
+    color: var(--hint-text);
+    opacity: 1;
 }

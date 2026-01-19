@@ -13,9 +13,8 @@
         "error_unexpected": "erro inesperado: ",
         "share_btn": "COMPARTILHAR",
         "share_copy": "Copiado para a área de transferência!",
-        "clue_label": "dica",
-        "solved_label": "resolvido em",
-        "msg_correct": "Você acertou o cubista"
+        "solved_label": "Resolvido em",
+        "msg_correct": "Você acertou o WCA ID do cubista!"
     },
     "ENUS": {
         "howtoplay": "How to Play",
@@ -31,9 +30,8 @@
         "error_unexpected": "unexpected error: ",
         "share_btn": "SHARE",
         "share_copy": "Copied to clipboard!",
-        "clue_label": "clue",
-        "solved_label": "solved in",
-        "msg_correct": "You guessed the cuber"
+        "solved_label": "Solved in",
+        "msg_correct": "You guessed the cuber's ID!"
     },
     "ESES": {
         "howtoplay": "Cómo Jugar",
@@ -49,9 +47,8 @@
         "error_unexpected": "error inesperado: ",
         "share_btn": "COMPARTIR",
         "share_copy": "¡Copiado al portapapeles!",
-        "clue_label": "pista",
-        "solved_label": "resuelto en",
-        "msg_correct": "¡Adivinaste el cubero"
+        "solved_label": "Resuelto en",
+        "msg_correct": "¡Adivinaste el WCA ID del cubero!"
     },
     "FRFR": {
         "howtoplay": "Comment Jouer",
@@ -67,9 +64,8 @@
         "error_unexpected": "erreur inattendue: ",
         "share_btn": "PARTAGER",
         "share_copy": "Copié dans le presse-papiers !",
-        "clue_label": "indice",
-        "solved_label": "résolu en",
-        "msg_correct": "Vous avez deviné le cubeur"
+        "solved_label": "Résolu en",
+        "msg_correct": "Vous avez deviné le WCA ID du cubeur !"
     },
     "PLPL": {
         "howtoplay": "Jak Grać",
@@ -85,9 +81,8 @@
         "error_unexpected": "nieoczekiwany błąd: ",
         "share_btn": "UDOSTĘPNIJ",
         "share_copy": "Skopiowano do schowka!",
-        "clue_label": "wskazówka",
-        "solved_label": "rozwiązano w",
-        "msg_correct": "Zgadłeś cubera"
+        "solved_label": "Rozwiązano w",
+        "msg_correct": "Odgadłeś WCA ID cubera"
     },
     "DEDE": {
         "howtoplay": "Spielanleitung",
@@ -103,9 +98,8 @@
         "error_unexpected": "unerwarteter Fehler: ",
         "share_btn": "TEILEN",
         "share_copy": "In die Zwischenablage kopiert!",
-        "clue_label": "Hinweis",
-        "solved_label": "gelöst in",
-        "msg_correct": "Du hast den Cuber erraten"
+        "solved_label": "Gelöst in",
+        "msg_correct": "Du hast die WCA-ID des Cubers erraten"
     },
     "RURU": {
         "howtoplay": "Как играть",
@@ -121,9 +115,8 @@
         "error_unexpected": "неожиданная ошибка: ",
         "share_btn": "ПОДЕЛИТЬСЯ",
         "share_copy": "Скопировано в буфер обмена!",
-        "clue_label": "подсказка",
-        "solved_label": "решено за",
-        "msg_correct": "Вы угадали кубера"
+        "solved_label": "Решено за",
+        "msg_correct": "Вы угадали WCA ID кубера"
     },
     "JPJP": {
         "howtoplay": "遊び方",
@@ -139,9 +132,8 @@
         "error_unexpected": "予期しないエラー：",
         "share_btn": "共有",
         "share_copy": "クリップボードにコピーしました！",
-        "clue_label": "ヒント",
         "solved_label": "解決数",
-        "msg_correct": "キューバーを当てました"
+        "msg_correct": "キューバーのWCA IDを当てました"
     },
     "CNCN": {
         "howtoplay": "玩法说明",
@@ -157,8 +149,7 @@
         "error_unexpected": "意外错误：",
         "share_btn": "分享",
         "share_copy": "已复制到剪贴板！",
-        "clue_label": "提示",
         "solved_label": "解决于",
-        "msg_correct": "你猜对了"
+        "msg_correct": "你猜中了这位魔方玩家的 WCA ID"
     }
 }
